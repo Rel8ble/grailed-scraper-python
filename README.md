@@ -15,7 +15,7 @@ Scrape **Grailed**, the peer-to-peer marketplace for designer, streetwear and vi
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -31,7 +31,7 @@ run = client.actor("rel8ble/grailed-scraper").call(run_input={
     "maxItems": 100,
 })
 
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+for row in client.dataset(run.default_dataset_id).iterate_items():
     print(row["price"], row["originalPrice"], row["size"], row["title"])
 ```
 

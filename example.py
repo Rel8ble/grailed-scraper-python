@@ -51,7 +51,7 @@ def run_actor(args):
 
     client = ApifyClient(token)
     run = client.actor(ACTOR_ID).call(run_input=run_input)
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 
 
 def usd(v):
